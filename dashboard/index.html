@@ -1,85 +1,188 @@
-<style>
-  html, body {
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow-x: hidden !important;
-  }
-  .elementor-page .elementor-section.elementor-section-boxed > .elementor-container,
-  .elementor-widget-html,
-  .elementor-widget-html .elementor-widget-container,
-  .e-con,
-  .e-con-inner,
-  .site-container,
-  .content-area,
-  .entry-content {
-    max-width: 100% !important;
-    width: 100% !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-  }
-  .eventopia-full-wrap {
-    width: 100vw !important;
-    max-width: 100vw !important;
-    margin-left: calc(50% - 50vw) !important;
-    margin-right: calc(50% - 50vw) !important;
-    box-sizing: border-box !important;
-    overflow-x: hidden !important;
-  }
-  .eventopia-stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    width: 100%;
-  }
-  .eventopia-stat-card {
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 16px;
-    padding: 20px 22px;
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
-    cursor: pointer;
-    text-align: left;
-    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-    width: 100%;
-    box-sizing: border-box;
-  }
-  .eventopia-stat-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
-  }
-  .eventopia-stat-card.active {
-    border-color: #0d9488;
-    box-shadow: 0 12px 26px rgba(13, 148, 136, 0.14);
-  }
-  .eventopia-modal-backdrop {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.65);
-    backdrop-filter: blur(4px);
-    z-index: 99999;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    box-sizing: border-box;
-  }
-  .eventopia-modal-backdrop.open {
-    display: flex;
-  }
-  @media (max-width: 780px) {
-    .eventopia-stats-grid {
-      grid-template-columns: 1fr;
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Peserta — Eventopia</title>
+  <style>
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow-x: hidden !important;
+      max-width: 100%;
     }
-  }
-</style>
-
+    .elementor-page .elementor-section.elementor-section-boxed > .elementor-container,
+    .elementor-widget-html,
+    .elementor-widget-html .elementor-widget-container,
+    .e-con,
+    .e-con-inner,
+    .site-container,
+    .content-area,
+    .entry-content {
+      max-width: 100% !important;
+      width: 100% !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    }
+    .eventopia-full-wrap {
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+      overflow-x: hidden !important;
+    }
+    .eventopia-topbar {
+      width: 100%;
+      box-sizing: border-box;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #cbd5e1;
+      padding: 14px 32px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .eventopia-topbar-inner {
+      max-width: 1280px;
+      width: 100%;
+      box-sizing: border-box;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .eventopia-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 14px;
+    }
+    .eventopia-main-wrap {
+      max-width: 1280px;
+      width: 100%;
+      box-sizing: border-box;
+      margin: 36px auto 0;
+      padding: 0 32px;
+    }
+    .eventopia-dash-hero {
+      width: 100%;
+      box-sizing: border-box;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border: 1px solid #1e293b;
+      border-bottom: 4px solid #0d9488;
+      border-radius: 22px;
+      padding: 34px 38px;
+      color: #ffffff;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .eventopia-section-card {
+      margin-top: 26px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 26px 28px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.05);
+    }
+    .eventopia-footer {
+      margin-top: 56px;
+      width: 100%;
+      box-sizing: border-box;
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 26px 32px;
+      border-top: 3px solid #0d9488;
+    }
+    .eventopia-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      width: 100%;
+    }
+    .eventopia-stat-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .eventopia-stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+    }
+    .eventopia-stat-card.active {
+      border-color: #0d9488;
+      box-shadow: 0 12px 26px rgba(13, 148, 136, 0.14);
+    }
+    .eventopia-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 99999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .eventopia-modal-backdrop.open {
+      display: flex;
+    }
+    @media (max-width: 780px) {
+      .eventopia-topbar {
+        padding: 12px 16px;
+      }
+      .eventopia-topbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .eventopia-nav-links {
+        gap: 12px;
+        font-size: 13px;
+      }
+      .eventopia-main-wrap {
+        margin: 20px auto 0;
+        padding: 0 14px;
+      }
+      .eventopia-dash-hero {
+        padding: 22px 18px;
+      }
+      .eventopia-dash-hero h1 {
+        font-size: 24px !important;
+      }
+      .eventopia-section-card {
+        padding: 18px 16px;
+      }
+      .eventopia-stats-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .eventopia-footer {
+        margin-top: 36px;
+        padding: 22px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
 <div class="eventopia-full-wrap" style="font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #0f172a; min-height: 100vh; padding-bottom: 56px; background-color: #eef2f6; background-image: radial-gradient(#cbd5e1 1.1px, transparent 1.1px), radial-gradient(circle at 12% 18%, rgba(13, 148, 136, 0.14) 0%, transparent 45%), radial-gradient(circle at 88% 82%, rgba(15, 23, 42, 0.12) 0%, transparent 48%); background-size: 24px 24px, 100% 100%, 100% 100%;">
-  <!-- Top Bar Navigasi (Dashboard, Daftar Event & Logout) -->
-  <div style="width: 100%; box-sizing: border-box; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid #cbd5e1; padding: 14px 32px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);">
-    <div style="max-width: 1280px; width: 100%; box-sizing: border-box; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
-      <a href="/dashboard/" style="display: inline-flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; color: #0f172a; text-decoration: none; letter-spacing: -0.4px;">
+  <!-- Top Bar Navigasi -->
+  <div class="eventopia-topbar">
+    <div class="eventopia-topbar-inner">
+      <a href="./" style="display: inline-flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; color: #0f172a; text-decoration: none; letter-spacing: -0.4px;">
         <span style="width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16); border: 1px solid rgba(13, 148, 136, 0.4);">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect x="3" y="5" width="18" height="16" rx="4" stroke="#5eead4" stroke-width="2"/>
@@ -90,18 +193,19 @@
         <span>Eventopia<span style="color: #0d9488;">.</span></span>
       </a>
 
-      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-size: 14px;">
-        <a href="/dashboard/" style="color: #0d9488; text-decoration: none; font-weight: 700;">Dashboard</a>
-        <a href="/daftar-event/" style="color: #475569; text-decoration: none; font-weight: 600;">Daftar Event</a>
+      <div class="eventopia-nav-links">
+        <a href="./" style="color: #0d9488; text-decoration: none; font-weight: 700;">Dashboard</a>
+        <a href="../daftar-event/" style="color: #475569; text-decoration: none; font-weight: 600;">Daftar Event</a>
+        <a href="../registrasi-event/" style="color: #475569; text-decoration: none; font-weight: 600;">Registrasi Event</a>
         <button id="top-logout-btn" type="button" style="background: #0f172a; color: #ffffff; border: none; padding: 8px 16px; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer;">Logout</button>
       </div>
     </div>
   </div>
 
   <!-- Kontainer Utama -->
-  <div style="max-width: 1280px; width: 100%; box-sizing: border-box; margin: 36px auto 0; padding: 0 32px;">
+  <div class="eventopia-main-wrap">
     <!-- Header Dashboard -->
-    <div style="width: 100%; box-sizing: border-box; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border: 1px solid #1e293b; border-bottom: 4px solid #0d9488; border-radius: 22px; padding: 34px 38px; color: #ffffff; box-shadow: 0 20px 44px rgba(15, 23, 42, 0.14); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;">
+    <div class="eventopia-dash-hero">
       <div>
         <span style="display: inline-block; background: rgba(45, 212, 191, 0.16); color: #5eead4; border: 1px solid rgba(94, 234, 212, 0.35); font-size: 11px; font-weight: 700; letter-spacing: 0.5px; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;">
           DASHBOARD PESERTA
@@ -115,7 +219,7 @@
       </div>
 
       <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-        <a href="/daftar-event/" style="background: #0d9488; color: #ffffff; text-decoration: none; padding: 11px 18px; border-radius: 10px; font-size: 14px; font-weight: 700; box-shadow: 0 8px 18px rgba(13, 148, 136, 0.25);">
+        <a href="../daftar-event/" style="background: #0d9488; color: #ffffff; text-decoration: none; padding: 11px 18px; border-radius: 10px; font-size: 14px; font-weight: 700; box-shadow: 0 8px 18px rgba(13, 148, 136, 0.25);">
           Lihat Semua Event
         </a>
         <button id="dash-logout-btn" type="button" style="display: none; background: rgba(255, 255, 255, 0.10); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.22); padding: 11px 16px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer;">
@@ -124,7 +228,7 @@
       </div>
     </div>
 
-    <!-- Kartu Statistik Interaktif (Bisa Dibuka) -->
+    <!-- Kartu Statistik Interaktif -->
     <div class="eventopia-stats-grid" style="margin-top: 24px;">
       <button type="button" class="eventopia-stat-card" data-panel="total" style="border-left: 5px solid #0d9488;">
         <div style="display: flex; justify-content: space-between; align-items: center;">
@@ -164,7 +268,7 @@
     </div>
 
     <!-- Daftar Tiket & Riwayat Pendaftaran -->
-    <div style="margin-top: 26px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 20px; padding: 26px 28px; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.05);">
+    <div class="eventopia-section-card">
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #e2e8f0;">
         <div>
           <h2 style="margin: 0; font-size: 20px; font-weight: 800; color: #0f172a;">Tiket & Status Pembayaran Event</h2>
@@ -180,7 +284,7 @@
       <div id="dash-empty-state" style="display: none; text-align: center; padding: 40px 20px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 16px;">
         <div style="font-size: 17px; font-weight: 800; color: #0f172a; margin-bottom: 6px;">Belum Ada Tiket Event Terdaftar</div>
         <p style="margin: 0 0 18px; font-size: 14px; color: #64748b;">Jelajahi katalog event yang tersedia dan daftarkan dirimu sekarang.</p>
-        <a href="/daftar-event/" style="display: inline-block; background: #0d9488; color: #ffffff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-size: 13.5px; font-weight: 700;">
+        <a href="../daftar-event/" style="display: inline-block; background: #0d9488; color: #ffffff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-size: 13.5px; font-weight: 700;">
           Lihat Semua Event →
         </a>
       </div>
@@ -188,15 +292,15 @@
   </div>
 
   <!-- Footer -->
-  <div style="margin-top: 56px; width: 100%; box-sizing: border-box; background: #0f172a; color: #94a3b8; padding: 26px 32px; border-top: 3px solid #0d9488;">
+  <div class="eventopia-footer">
     <div style="max-width: 1280px; width: 100%; box-sizing: border-box; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; font-size: 13px;">
       <div style="color: #ffffff; font-weight: 800; font-size: 16px;">
         Eventopia<span style="color: #2dd4bf;">.</span> <span style="font-weight: 400; color: #94a3b8; font-size: 13px; margin-left: 8px;">© 2026 Platform Manajemen Event</span>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 16px;">
-        <a href="/dashboard/" style="color: #cbd5e1; text-decoration: none;">Dashboard</a>
-        <a href="/daftar-event/" style="color: #cbd5e1; text-decoration: none;">Daftar Event</a>
-        <a href="/registrasi-event/" style="color: #cbd5e1; text-decoration: none;">Registrasi Event</a>
+        <a href="./" style="color: #cbd5e1; text-decoration: none;">Dashboard</a>
+        <a href="../daftar-event/" style="color: #cbd5e1; text-decoration: none;">Daftar Event</a>
+        <a href="../registrasi-event/" style="color: #cbd5e1; text-decoration: none;">Registrasi Event</a>
       </div>
     </div>
   </div>
@@ -296,7 +400,7 @@
       } catch (err) {
         // Abaikan jika storage diblokir
       }
-      window.location.href = '/';
+      window.location.href = '../';
     }
 
     logoutBtn.addEventListener('click', handleLogout);
@@ -335,7 +439,7 @@
       if (panelType === 'total') {
         panelTitle.textContent = 'Rincian Total Event Terdaftar (' + bookings.length + ')';
         if (bookings.length === 0) {
-          panelBody.innerHTML = 'Belum ada event yang didaftarkan. Silakan pilih event di halaman <a href="/daftar-event/" style="color:#0d9488;font-weight:700;">Daftar Event</a>.';
+          panelBody.innerHTML = 'Belum ada event yang didaftarkan. Silakan pilih event di halaman <a href="../daftar-event/" style="color:#0d9488;font-weight:700;">Daftar Event</a>.';
         } else {
           panelBody.innerHTML = bookings.map(function (b) {
             return '<div style="padding:8px 0;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">' +
@@ -366,7 +470,7 @@
             '<div><strong>Mode Penyimpanan:</strong> Browser Lokal (<code>localStorage</code>)</div>';
         } else {
           panelBody.innerHTML =
-            'Kamu sedang berada dalam <strong>Mode Tamu</strong>. Gunakan halaman <a href="/login/" style="color:#0d9488;font-weight:700;">Login</a> bila ingin masuk dengan akun terdaftar.';
+            'Kamu sedang berada dalam <strong>Mode Tamu</strong>. Gunakan halaman <a href="../login/" style="color:#0d9488;font-weight:700;">Login</a> bila ingin masuk dengan akun terdaftar.';
         }
       }
     }
@@ -480,6 +584,17 @@
       if (e.target === ticketModal) ticketModal.classList.remove('open');
     });
 
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        try {
+          localStorage.removeItem('eventopia_bookings');
+        } catch (err) {
+          // Abaikan jika storage diblokir
+        }
+        window.location.reload();
+      });
+    }
+
     if (bookings.length === 0) {
       emptyEl.style.display = 'block';
     } else {
@@ -531,10 +646,7 @@
         listEl.appendChild(row);
       });
     }
-
-    clearBtn.addEventListener('click', function () {
-      localStorage.removeItem('eventopia_bookings');
-      window.location.reload();
-    });
   })();
 </script>
+</body>
+</html>
