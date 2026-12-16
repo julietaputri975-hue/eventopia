@@ -1,0 +1,351 @@
+<style>
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden !important;
+  }
+  .elementor-page .elementor-section.elementor-section-boxed > .elementor-container,
+  .elementor-widget-html,
+  .elementor-widget-html .elementor-widget-container,
+  .e-con,
+  .e-con-inner,
+  .site-container,
+  .content-area,
+  .entry-content {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .eventopia-full-wrap {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: calc(50% - 50vw) !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+    position: relative;
+    z-index: 1;
+  }
+  .eventopia-nav-reg-btn,
+  a.eventopia-nav-reg-btn {
+    color: #ffffff !important;
+    background-color: #0f766e !important;
+    background: linear-gradient(135deg, #0f766e 0%, #115e59 100%) !important;
+    border: 1px solid #115e59 !important;
+    text-decoration: none !important;
+    padding: 7px 14px !important;
+    border-radius: 8px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22) !important;
+  }
+  .eventopia-nav-reg-btn:hover,
+  a.eventopia-nav-reg-btn:hover {
+    background-color: #115e59 !important;
+    background: linear-gradient(135deg, #115e59 0%, #134e4a 100%) !important;
+  }
+  .eventopia-reg-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .eventopia-submit-btn,
+  button#reg-submit-btn.eventopia-submit-btn {
+    width: 100% !important;
+    background-color: #0f766e !important;
+    background: linear-gradient(135deg, #0f766e 0%, #115e59 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid #115e59 !important;
+    padding: 13px 18px !important;
+    border-radius: 10px !important;
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    position: relative;
+    z-index: 25;
+    box-shadow: 0 8px 20px rgba(15, 118, 110, 0.28) !important;
+    transition: transform 0.12s ease, filter 0.15s ease !important;
+  }
+  .eventopia-submit-btn:hover,
+  button#reg-submit-btn.eventopia-submit-btn:hover {
+    background-color: #115e59 !important;
+    background: linear-gradient(135deg, #115e59 0%, #134e4a 100%) !important;
+    filter: brightness(0.96) !important;
+  }
+  .eventopia-submit-btn:active,
+  button#reg-submit-btn.eventopia-submit-btn:active {
+    background-color: #134e4a !important;
+    background: #134e4a !important;
+    transform: scale(0.985) !important;
+  }
+  @media (max-width: 640px) {
+    .eventopia-reg-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<div class="eventopia-full-wrap" style="font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #0f172a; min-height: 100vh; padding-bottom: 56px; background-color: #eef2f6; background-image: radial-gradient(#cbd5e1 1.1px, transparent 1.1px), radial-gradient(circle at 12% 18%, rgba(13, 148, 136, 0.14) 0%, transparent 45%), radial-gradient(circle at 88% 82%, rgba(15, 23, 42, 0.12) 0%, transparent 48%); background-size: 24px 24px, 100% 100%, 100% 100%;">
+  <!-- Top Bar Navigasi (Disamakan dengan Beranda) -->
+  <div style="width: 100%; box-sizing: border-box; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid #cbd5e1; padding: 14px 32px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04); position: relative; z-index: 30;">
+    <div style="max-width: 1280px; width: 100%; box-sizing: border-box; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+      <a href="/" style="display: inline-flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; color: #0f172a; text-decoration: none; letter-spacing: -0.4px;">
+        <span style="width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16); border: 1px solid rgba(13, 148, 136, 0.4);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="5" width="18" height="16" rx="4" stroke="#5eead4" stroke-width="2"/>
+            <path d="M8 3V7M16 3V7M3 10H21" stroke="#5eead4" stroke-width="2" stroke-linecap="round"/>
+            <path d="M9.5 15L11.2 16.7L14.8 13.1" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>Eventopia<span style="color: #0d9488;">.</span></span>
+      </a>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-size: 14px;">
+        <a href="/" style="color: #475569; text-decoration: none; font-weight: 500;">Beranda</a>
+        <a href="/registrasi-akun/" class="eventopia-nav-reg-btn" style="color: #ffffff; background-color: #0f766e; background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); border: 1px solid #115e59; text-decoration: none; padding: 7px 14px; border-radius: 8px; font-weight: 700;">Registrasi Akun</a>
+        <a href="/login/" style="background: #0f172a; color: #ffffff; text-decoration: none; padding: 8px 16px; border-radius: 8px; font-weight: 600;">Login</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kontainer Utama -->
+  <div style="max-width: 680px; width: 100%; box-sizing: border-box; margin: 36px auto 0; padding: 0 24px; position: relative; z-index: 20;">
+    <div style="margin-bottom: 16px;">
+      <button type="button" id="reg-back-btn" style="display: inline-flex; align-items: center; gap: 7px; background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);">
+        <span style="color: #0f766e; font-size: 14px;">←</span>
+        <span>Kembali</span>
+      </button>
+    </div>
+
+    <div style="width: 100%; box-sizing: border-box; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 22px; overflow: hidden; box-shadow: 0 20px 44px rgba(15, 23, 42, 0.10); position: relative; z-index: 20;">
+      <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding: 28px 32px; color: #ffffff; border-bottom: 4px solid #0f766e;">
+        <span style="display: inline-block; background: rgba(45, 212, 191, 0.16); color: #5eead4; border: 1px solid rgba(94, 234, 212, 0.35); font-size: 11px; font-weight: 700; letter-spacing: 0.5px; padding: 4px 11px; border-radius: 999px; margin-bottom: 10px;">
+          AKUN PESERTA EVENTOPIA
+        </span>
+        <h1 style="margin: 0 0 6px; font-size: 26px; font-weight: 800; line-height: 1.25; color: #ffffff;">
+          Registrasi Akun
+        </h1>
+        <p style="margin: 0; font-size: 14px; color: #cbd5e1; line-height: 1.55;">
+          Buat akun peserta baru untuk masuk ke Dashboard dan mengelola pendaftaran eventmu.
+        </p>
+      </div>
+
+      <form id="eventopia-reg-account-form" novalidate style="padding: 28px 32px; position: relative; z-index: 20;">
+        <div id="reg-account-alert" style="display: none; margin-bottom: 18px; padding: 12px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; line-height: 1.5;"></div>
+
+        <div class="eventopia-reg-grid" style="margin-bottom: 16px;">
+          <div>
+            <label for="reg-nama" style="display: block; font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">Nama Lengkap *</label>
+            <input id="reg-nama" name="nama" type="text" placeholder="Contoh: Raka Pratama" style="width: 100%; box-sizing: border-box; padding: 11px 13px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #f8fafc; color: #0f172a;">
+          </div>
+
+          <div>
+            <label for="reg-wa" style="display: block; font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">No. WhatsApp *</label>
+            <input id="reg-wa" name="wa" type="tel" placeholder="Contoh: 081234567890" style="width: 100%; box-sizing: border-box; padding: 11px 13px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #f8fafc; color: #0f172a;">
+          </div>
+        </div>
+
+        <div style="margin-bottom: 16px;">
+          <label for="reg-email" style="display: block; font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">Alamat Email *</label>
+          <input id="reg-email" name="email" type="email" placeholder="nama@email.com" style="width: 100%; box-sizing: border-box; padding: 11px 13px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #f8fafc; color: #0f172a;">
+        </div>
+
+        <div class="eventopia-reg-grid" style="margin-bottom: 22px;">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <label for="reg-password" style="font-size: 13px; font-weight: 700; color: #0f172a;">Password (min. 6) *</label>
+              <button type="button" id="toggle-reg-pass-btn" style="background: none; border: none; padding: 0; font-size: 12px; font-weight: 700; color: #0f766e; cursor: pointer;">
+                Lihat
+              </button>
+            </div>
+            <input id="reg-password" name="password" type="password" placeholder="Buat password" style="width: 100%; box-sizing: border-box; padding: 11px 13px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #f8fafc; color: #0f172a;">
+          </div>
+
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <label for="reg-password-confirm" style="font-size: 13px; font-weight: 700; color: #0f172a;">Konfirmasi Password *</label>
+              <button type="button" id="toggle-reg-confirm-btn" style="background: none; border: none; padding: 0; font-size: 12px; font-weight: 700; color: #0f766e; cursor: pointer;">
+                Lihat
+              </button>
+            </div>
+            <input id="reg-password-confirm" name="password_confirm" type="password" placeholder="Ulangi password" style="width: 100%; box-sizing: border-box; padding: 11px 13px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #f8fafc; color: #0f172a;">
+          </div>
+        </div>
+
+        <button type="submit" id="reg-submit-btn" class="eventopia-submit-btn" style="background-color: #0f766e; background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); color: #ffffff;">
+          Daftar Akun Sekarang
+        </button>
+
+        <div style="margin-top: 18px; text-align: center; font-size: 13.5px; color: #64748b;">
+          Sudah punya akun? <a href="/login/" style="color: #0f766e; font-weight: 700; text-decoration: none;">Login di sini →</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div style="margin-top: 56px; width: 100%; box-sizing: border-box; background: #0f172a; color: #94a3b8; padding: 26px 32px; border-top: 3px solid #0f766e; position: relative; z-index: 10;">
+    <div style="max-width: 1280px; width: 100%; box-sizing: border-box; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; font-size: 13px;">
+      <div style="color: #ffffff; font-weight: 800; font-size: 16px;">
+        Eventopia<span style="color: #2dd4bf;">.</span> <span style="font-weight: 400; color: #94a3b8; font-size: 13px; margin-left: 8px;">© 2026 Platform Manajemen Event</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px;">
+        <a href="/" style="color: #cbd5e1; text-decoration: none;">Beranda</a>
+        <a href="/registrasi-akun/" style="color: #cbd5e1; text-decoration: none;">Registrasi Akun</a>
+        <a href="/login/" style="color: #cbd5e1; text-decoration: none;">Login</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var memUsers = [];
+    var memCurrentUser = null;
+
+    function readStorage(key, fallback) {
+      try {
+        var raw = window.localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (err) {
+        return key === 'eventopia_users' ? memUsers : (key === 'eventopia_current_user' ? memCurrentUser : fallback);
+      }
+    }
+
+    function writeStorage(key, value) {
+      if (key === 'eventopia_users') memUsers = value;
+      if (key === 'eventopia_current_user') memCurrentUser = value;
+      try {
+        window.localStorage.setItem(key, JSON.stringify(value));
+      } catch (err) {
+        // Fallback ke memori jika storage diblokir browser
+      }
+    }
+
+    var backBtn = document.getElementById('reg-back-btn');
+    if (backBtn) {
+      backBtn.addEventListener('click', function () {
+        if (window.history.length > 1 && document.referrer && document.referrer.indexOf(window.location.origin) === 0) {
+          window.history.back();
+        } else {
+          window.location.href = '/';
+        }
+      });
+    }
+
+    var form = document.getElementById('eventopia-reg-account-form');
+    var alertBox = document.getElementById('reg-account-alert');
+    var passInput = document.getElementById('reg-password');
+    var confirmInput = document.getElementById('reg-password-confirm');
+    var togglePassBtn = document.getElementById('toggle-reg-pass-btn');
+    var toggleConfirmBtn = document.getElementById('toggle-reg-confirm-btn');
+
+    if (togglePassBtn && passInput) {
+      togglePassBtn.addEventListener('click', function () {
+        var isHidden = passInput.getAttribute('type') === 'password';
+        passInput.setAttribute('type', isHidden ? 'text' : 'password');
+        togglePassBtn.textContent = isHidden ? 'Sembunyi' : 'Lihat';
+      });
+    }
+
+    if (toggleConfirmBtn && confirmInput) {
+      toggleConfirmBtn.addEventListener('click', function () {
+        var isHidden = confirmInput.getAttribute('type') === 'password';
+        confirmInput.setAttribute('type', isHidden ? 'text' : 'password');
+        toggleConfirmBtn.textContent = isHidden ? 'Sembunyi' : 'Lihat';
+      });
+    }
+
+    function showAlert(type, msg, showDashboardLink) {
+      if (!alertBox) return;
+      alertBox.style.display = 'block';
+      if (type === 'error') {
+        alertBox.style.background = '#fef2f2';
+        alertBox.style.color = '#b91c1c';
+        alertBox.style.border = '1px solid #fecaca';
+        alertBox.textContent = msg;
+      } else {
+        alertBox.style.background = '#f0fdfa';
+        alertBox.style.color = '#0f766e';
+        alertBox.style.border = '1px solid #99f6e4';
+        alertBox.innerHTML = msg + (showDashboardLink
+          ? ' <a href="/dashboard/" style="color:#0f172a;font-weight:800;text-decoration:underline;margin-left:6px;">Buka Dashboard →</a>'
+          : '');
+      }
+      alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function handleRegistration(e) {
+      if (e && typeof e.preventDefault === 'function') {
+        e.preventDefault();
+      }
+
+      var namaEl = document.getElementById('reg-nama');
+      var waEl = document.getElementById('reg-wa');
+      var emailEl = document.getElementById('reg-email');
+
+      var nama = namaEl ? namaEl.value.trim() : '';
+      var wa = waEl ? waEl.value.trim() : '';
+      var email = emailEl ? emailEl.value.trim().toLowerCase() : '';
+      var pass = passInput ? passInput.value : '';
+      var passConfirm = confirmInput ? confirmInput.value : '';
+
+      if (!nama) {
+        showAlert('error', 'Nama lengkap wajib diisi.', false);
+        if (namaEl) namaEl.focus();
+        return;
+      }
+
+      if (!wa) {
+        showAlert('error', 'No. WhatsApp wajib diisi.', false);
+        if (waEl) waEl.focus();
+        return;
+      }
+
+      if (!email || email.indexOf('@') === -1 || email.indexOf('.', email.indexOf('@')) === -1) {
+        showAlert('error', 'Masukkan alamat email yang valid (contoh: nama@email.com).', false);
+        if (emailEl) emailEl.focus();
+        return;
+      }
+
+      if (pass.length < 6) {
+        showAlert('error', 'Password minimal 6 karakter.', false);
+        if (passInput) passInput.focus();
+        return;
+      }
+
+      if (pass !== passConfirm) {
+        showAlert('error', 'Konfirmasi password tidak cocok.', false);
+        if (confirmInput) confirmInput.focus();
+        return;
+      }
+
+      var users = readStorage('eventopia_users', []);
+      if (!Array.isArray(users)) users = [];
+
+      var exists = users.some(function (u) {
+        return u && u.email === email;
+      });
+      if (exists) {
+        showAlert('error', 'Email tersebut sudah terdaftar. Silakan login atau gunakan email lain.', false);
+        return;
+      }
+
+      var newUser = { nama: nama, wa: wa, email: email, password: pass };
+      users.push(newUser);
+      writeStorage('eventopia_users', users);
+      writeStorage('eventopia_current_user', { nama: nama, wa: wa, email: email });
+
+      showAlert('success', 'Akun berhasil dibuat! Mengalihkan ke Dashboard...', true);
+      setTimeout(function () {
+        window.location.assign('/dashboard/');
+      }, 900);
+    }
+
+    if (form) {
+      form.addEventListener('submit', handleRegistration);
+    }
+  })();
+</script>
