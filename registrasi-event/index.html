@@ -1,50 +1,57 @@
-<style>
-  html, body {
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow-x: hidden !important;
-  }
-  .elementor-page .elementor-section.elementor-section-boxed > .elementor-container,
-  .elementor-widget-html,
-  .elementor-widget-html .elementor-widget-container,
-  .e-con,
-  .e-con-inner,
-  .site-container,
-  .content-area,
-  .entry-content {
-    max-width: 100% !important;
-    width: 100% !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-  }
-  .eventopia-full-wrap {
-    width: 100vw !important;
-    max-width: 100vw !important;
-    margin-left: calc(50% - 50vw) !important;
-    margin-right: calc(50% - 50vw) !important;
-    box-sizing: border-box !important;
-    overflow-x: hidden !important;
-  }
-  .eventopia-reg-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
-    gap: 24px;
-    width: 100%;
-  }
-  @media (max-width: 860px) {
-    .eventopia-reg-grid {
-      grid-template-columns: 1fr;
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registrasi Event — Eventopia</title>
+  <style>
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow-x: hidden !important;
     }
-  }
-</style>
-
+    .elementor-page .elementor-section.elementor-section-boxed > .elementor-container,
+    .elementor-widget-html,
+    .elementor-widget-html .elementor-widget-container,
+    .e-con,
+    .e-con-inner,
+    .site-container,
+    .content-area,
+    .entry-content {
+      max-width: 100% !important;
+      width: 100% !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    }
+    .eventopia-full-wrap {
+      width: 100vw !important;
+      max-width: 100vw !important;
+      margin-left: calc(50% - 50vw) !important;
+      margin-right: calc(50% - 50vw) !important;
+      box-sizing: border-box !important;
+      overflow-x: hidden !important;
+    }
+    .eventopia-reg-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: 24px;
+      width: 100%;
+    }
+    @media (max-width: 860px) {
+      .eventopia-reg-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
 <div class="eventopia-full-wrap" style="font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #0f172a; min-height: 100vh; padding-bottom: 56px; background-color: #eef2f6; background-image: radial-gradient(#cbd5e1 1.1px, transparent 1.1px), radial-gradient(circle at 12% 18%, rgba(13, 148, 136, 0.14) 0%, transparent 45%), radial-gradient(circle at 88% 82%, rgba(15, 23, 42, 0.12) 0%, transparent 48%); background-size: 24px 24px, 100% 100%, 100% 100%;">
   <!-- Top Bar Navigasi -->
   <div style="width: 100%; box-sizing: border-box; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid #cbd5e1; padding: 14px 32px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);">
     <div style="max-width: 1280px; width: 100%; box-sizing: border-box; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
-      <a href="/dashboard/" style="display: inline-flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; color: #0f172a; text-decoration: none; letter-spacing: -0.4px;">
+      <a href="../dashboard/" style="display: inline-flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; color: #0f172a; text-decoration: none; letter-spacing: -0.4px;">
         <span style="width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16); border: 1px solid rgba(13, 148, 136, 0.4);">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect x="3" y="5" width="18" height="16" rx="4" stroke="#5eead4" stroke-width="2"/>
@@ -56,9 +63,9 @@
       </a>
 
       <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-size: 14px;">
-        <a href="/dashboard/" style="color: #475569; text-decoration: none; font-weight: 600;">Dashboard</a>
-        <a href="/daftar-event/" style="color: #475569; text-decoration: none; font-weight: 600;">Daftar Event</a>
-        <a href="/registrasi-event/" style="color: #0d9488; text-decoration: none; font-weight: 700;">Registrasi Event</a>
+        <a href="../dashboard/" style="color: #475569; text-decoration: none; font-weight: 600;">Dashboard</a>
+        <a href="../daftar-event/" style="color: #475569; text-decoration: none; font-weight: 600;">Daftar Event</a>
+        <a href="./" style="color: #0d9488; text-decoration: none; font-weight: 700;">Registrasi Event</a>
         <button id="top-logout-btn" type="button" style="background: #0f172a; color: #ffffff; border: none; padding: 8px 16px; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer;">Logout</button>
       </div>
     </div>
@@ -67,7 +74,7 @@
   <!-- Kontainer Utama -->
   <div style="max-width: 1280px; width: 100%; box-sizing: border-box; margin: 36px auto 0; padding: 0 32px;">
     <div style="margin-bottom: 16px;">
-      <button type="button" onclick="eventopiaGoBack('/daftar-event/')" style="display: inline-flex; align-items: center; gap: 7px; background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);">
+      <button type="button" onclick="eventopiaGoBack('../daftar-event/')" style="display: inline-flex; align-items: center; gap: 7px; background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);">
         <span style="color: #0d9488; font-size: 14px;">←</span>
         <span>Kembali</span>
       </button>
@@ -174,8 +181,8 @@
           </div>
 
           <div style="margin-top: 18px; padding-top: 14px; border-top: 1px dashed #cbd5e1; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
-            <a href="/daftar-event/" style="font-size: 13px; font-weight: 700; color: #0d9488; text-decoration: none;">← Ganti Event</a>
-            <a href="/dashboard/" style="font-size: 13px; font-weight: 700; color: #0f172a; text-decoration: none;">Cek Status di Dashboard →</a>
+            <a href="../daftar-event/" style="font-size: 13px; font-weight: 700; color: #0d9488; text-decoration: none;">← Ganti Event</a>
+            <a href="../dashboard/" style="font-size: 13px; font-weight: 700; color: #0f172a; text-decoration: none;">Cek Status di Dashboard →</a>
           </div>
         </div>
 
@@ -196,9 +203,9 @@
         Eventopia<span style="color: #2dd4bf;">.</span> <span style="font-weight: 400; color: #94a3b8; font-size: 13px; margin-left: 8px;">© 2026 Platform Manajemen Event</span>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 16px;">
-        <a href="/dashboard/" style="color: #cbd5e1; text-decoration: none;">Dashboard</a>
-        <a href="/daftar-event/" style="color: #cbd5e1; text-decoration: none;">Daftar Event</a>
-        <a href="/registrasi-event/" style="color: #cbd5e1; text-decoration: none;">Registrasi Event</a>
+        <a href="../dashboard/" style="color: #cbd5e1; text-decoration: none;">Dashboard</a>
+        <a href="../daftar-event/" style="color: #cbd5e1; text-decoration: none;">Daftar Event</a>
+        <a href="./" style="color: #cbd5e1; text-decoration: none;">Registrasi Event</a>
       </div>
     </div>
   </div>
@@ -209,7 +216,7 @@
     if (window.history.length > 1 && document.referrer && document.referrer.indexOf(window.location.origin) === 0) {
       window.history.back();
     } else {
-      window.location.href = fallbackUrl || '/daftar-event/';
+      window.location.href = fallbackUrl || '../daftar-event/';
     }
   }
 
@@ -222,7 +229,7 @@
         } catch (err) {
           // Abaikan jika storage diblokir
         }
-        window.location.href = '/';
+        window.location.href = '../';
       });
     }
 
@@ -337,8 +344,10 @@
       }
 
       setTimeout(function () {
-        window.location.href = '/dashboard/';
+        window.location.href = '../dashboard/';
       }, 1300);
     });
   })();
 </script>
+</body>
+</html>
