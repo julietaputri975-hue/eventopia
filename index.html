@@ -27,24 +27,44 @@
     box-sizing: border-box !important;
     overflow-x: hidden !important;
   }
-  .eventopia-featured-3 {
+  .eventopia-catalog-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
     width: 100%;
   }
-  @media (max-width: 900px) {
-    .eventopia-featured-3 {
+  .eventopia-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  .eventopia-modal-backdrop.open {
+    display: flex;
+  }
+  @media (max-width: 1120px) {
+    .eventopia-catalog-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .eventopia-catalog-grid {
       grid-template-columns: 1fr;
     }
   }
 </style>
 
-<div class="eventopia-full-wrap" style="font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #0f172a; min-height: 100vh; background-color: #eef2f6; background-image: radial-gradient(#cbd5e1 1.1px, transparent 1.1px), radial-gradient(circle at 12% 18%, rgba(13, 148, 136, 0.14) 0%, transparent 45%), radial-gradient(circle at 88% 82%, rgba(15, 23, 42, 0.12) 0%, transparent 48%); background-size: 24px 24px, 100% 100%, 100% 100%;">
-  <!-- Top Bar Navigasi -->
+<div class="eventopia-full-wrap" style="font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #0f172a; min-height: 100vh; padding-bottom: 56px; background-color: #eef2f6; background-image: radial-gradient(#cbd5e1 1.1px, transparent 1.1px), radial-gradient(circle at 12% 18%, rgba(13, 148, 136, 0.14) 0%, transparent 45%), radial-gradient(circle at 88% 82%, rgba(15, 23, 42, 0.12) 0%, transparent 48%); background-size: 24px 24px, 100% 100%, 100% 100%;">
+  <!-- Top Bar Navigasi (Dashboard, Daftar Event & Logout) -->
   <div style="width: 100%; box-sizing: border-box; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid #cbd5e1; padding: 14px 32px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);">
     <div style="max-width: 1280px; width: 100%; box-sizing: border-box; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
-      <a href="/" style="display: inline-flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; color: #0f172a; text-decoration: none; letter-spacing: -0.4px;">
+      <a href="/dashboard/" style="display: inline-flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; color: #0f172a; text-decoration: none; letter-spacing: -0.4px;">
         <span style="width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16); border: 1px solid rgba(13, 148, 136, 0.4);">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect x="3" y="5" width="18" height="16" rx="4" stroke="#5eead4" stroke-width="2"/>
@@ -56,184 +76,290 @@
       </a>
 
       <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-size: 14px;">
-        <a href="/" style="color: #0d9488; text-decoration: none; font-weight: 700;">Beranda</a>
-        <a href="/registrasi-akun/" style="color: #0f766e; background: #f0fdfa; border: 1px solid #99f6e4; text-decoration: none; padding: 7px 14px; border-radius: 8px; font-weight: 700;">Registrasi Akun</a>
-        <a href="/login/" style="background: #0f172a; color: #ffffff; text-decoration: none; padding: 8px 16px; border-radius: 8px; font-weight: 600;">Login</a>
+        <a href="/dashboard/" style="color: #475569; text-decoration: none; font-weight: 600;">Dashboard</a>
+        <a href="/daftar-event/" style="color: #0d9488; text-decoration: none; font-weight: 700;">Daftar Event</a>
+        <button id="top-logout-btn" type="button" style="background: #0f172a; color: #ffffff; border: none; padding: 8px 16px; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer;">Logout</button>
       </div>
     </div>
   </div>
 
   <!-- Kontainer Utama -->
   <div style="max-width: 1280px; width: 100%; box-sizing: border-box; margin: 36px auto 0; padding: 0 32px;">
-    <!-- 1. Hero Section -->
-    <div style="width: 100%; box-sizing: border-box; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border: 1px solid #1e293b; border-bottom: 4px solid #0d9488; border-radius: 22px; padding: 48px 42px; color: #ffffff; box-shadow: 0 20px 44px rgba(15, 23, 42, 0.14);">
-      <span style="display: inline-block; background: rgba(45, 212, 191, 0.16); color: #5eead4; border: 1px solid rgba(94, 234, 212, 0.35); font-size: 11px; font-weight: 700; letter-spacing: 0.5px; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;">
-        PLATFORM MANAJEMEN EVENT
+    <div style="margin-bottom: 16px;">
+      <button type="button" onclick="eventopiaGoBack('/dashboard/')" style="display: inline-flex; align-items: center; gap: 7px; background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);">
+        <span style="color: #0d9488; font-size: 14px;">←</span>
+        <span>Kembali</span>
+      </button>
+    </div>
+
+    <!-- Header Katalog -->
+    <div style="width: 100%; box-sizing: border-box; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border: 1px solid #1e293b; border-bottom: 4px solid #0d9488; border-radius: 22px; padding: 34px 38px; color: #ffffff; box-shadow: 0 20px 44px rgba(15, 23, 42, 0.14);">
+      <span style="display: inline-block; background: rgba(45, 212, 191, 0.16); color: #5eead4; border: 1px solid rgba(94, 234, 212, 0.35); font-size: 11px; font-weight: 700; letter-spacing: 0.5px; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;">
+        KATALOG EVENT TERBUKA
       </span>
-      <h1 style="margin: 0 0 12px; font-size: 38px; font-weight: 800; line-height: 1.2; color: #ffffff; max-width: 740px;">
-        Temukan &amp; Kelola Event Favoritmu di <span style="color: #2dd4bf;">Eventopia</span>
+      <h1 style="margin: 0 0 8px; font-size: 30px; font-weight: 800; line-height: 1.2; color: #ffffff;">
+        Daftar Event
       </h1>
-      <p style="margin: 0 0 26px; font-size: 15px; color: #cbd5e1; line-height: 1.65; max-width: 660px;">
-        Satu platform terpadu untuk menemukan seminar, workshop, dan konferensi pilihan. Buat akun peserta atau login terlebih dahulu untuk melihat daftar event lengkap dan mulai mendaftar.
+      <p style="margin: 0; font-size: 14.5px; color: #cbd5e1; max-width: 680px; line-height: 1.6;">
+        Temukan seminar, workshop, dan sesi jejaring yang sesuai dengan minatmu. Klik <strong style="color: #5eead4;">Detail</strong> untuk melihat informasi lengkap atau <strong style="color: #5eead4;">Regis Event</strong> untuk langsung mendaftar.
       </p>
-
-      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
-        <a href="/registrasi-akun/" style="background: #0d9488; color: #ffffff; text-decoration: none; padding: 12px 24px; border-radius: 10px; font-size: 14px; font-weight: 700; box-shadow: 0 8px 18px rgba(13, 148, 136, 0.3);">
-          Registrasi Akun
-        </a>
-        <a href="/login/" style="background: #ffffff; color: #0f172a; text-decoration: none; padding: 12px 24px; border-radius: 10px; font-size: 14px; font-weight: 700;">
-          Login
-        </a>
-      </div>
-
-      <!-- Statistik Ringkas -->
-      <div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 32px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.12);">
-        <div>
-          <div style="font-size: 22px; font-weight: 800; color: #ffffff;">15+</div>
-          <div style="font-size: 12px; color: #94a3b8;">Event Aktif Bulan Ini</div>
-        </div>
-        <div>
-          <div style="font-size: 22px; font-weight: 800; color: #2dd4bf;">500+</div>
-          <div style="font-size: 12px; color: #94a3b8;">Peserta Terdaftar</div>
-        </div>
-        <div>
-          <div style="font-size: 22px; font-weight: 800; color: #ffffff;">100%</div>
-          <div style="font-size: 12px; color: #94a3b8;">Pendaftaran &amp; Tiket Digital</div>
-        </div>
-      </div>
     </div>
 
-    <!-- 2. 3 Event Unggulan -->
-    <div style="margin-top: 44px; width: 100%; box-sizing: border-box;">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 18px;">
-        <div>
-          <span style="font-size: 12px; font-weight: 700; color: #0d9488; letter-spacing: 0.4px;">CUPLIKAN BERANDA</span>
-          <h2 style="margin: 4px 0 0; font-size: 24px; font-weight: 800; color: #0f172a;">3 Event Unggulan</h2>
-        </div>
-        <a href="/login/" style="font-size: 14px; font-weight: 700; color: #0d9488; text-decoration: none;">Login untuk Lihat Lebih Lanjut &rarr;</a>
+    <!-- Filter Kategori & Pencarian -->
+    <div style="margin-top: 22px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 16px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);">
+      <div id="event-filter-pills" style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <button type="button" data-cat="Semua" class="cat-pill active" style="background: #0f172a; color: #ffffff; border: 1px solid #0f172a; padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer;">Semua</button>
+        <button type="button" data-cat="Seminar" class="cat-pill" style="background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer;">Seminar</button>
+        <button type="button" data-cat="Workshop" class="cat-pill" style="background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer;">Workshop</button>
+        <button type="button" data-cat="Networking" class="cat-pill" style="background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer;">Networking</button>
       </div>
 
-      <div class="eventopia-featured-3">
-        <!-- Event Unggulan 1 -->
-        <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05); display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <div style="background: #0f172a; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-              <span style="background: rgba(45, 212, 191, 0.16); color: #5eead4; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;">TEKNOLOGI</span>
-              <span style="color: #cbd5e1; font-size: 12px; font-weight: 600;">24 Des 2026</span>
-            </div>
-            <div style="padding: 22px;">
-              <h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 800; color: #0f172a; line-height: 1.35;">Indonesia Tech Summit 2026</h3>
-              <p style="margin: 0 0 14px; font-size: 14px; color: #64748b; line-height: 1.55;">Konferensi pengembangan web, AI, dan produk digital bersama praktisi industri.</p>
-              <div style="font-size: 13px; color: #475569; margin-bottom: 4px;">📍 Jakarta Convention Center &amp; Online</div>
-              <div style="font-size: 13px; color: #0f766e; font-weight: 700;">🎟️ Gratis (Kuota Terbatas)</div>
-            </div>
-          </div>
-          <div style="padding: 14px 22px; border-top: 1px solid #e2e8f0; background: #f8fafc; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
-            <span style="font-size: 12px; color: #64748b;">Login untuk detail &amp; daftar</span>
-            <a href="/login/" style="background: #0f172a; color: #ffffff; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 700;">Login Dulu</a>
-          </div>
-        </div>
-
-        <!-- Event Unggulan 2 -->
-        <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05); display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <div style="background: #1e293b; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-              <span style="background: rgba(45, 212, 191, 0.16); color: #5eead4; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;">UI/UX DESIGN</span>
-              <span style="color: #cbd5e1; font-size: 12px; font-weight: 600;">28 Des 2026</span>
-            </div>
-            <div style="padding: 22px;">
-              <h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 800; color: #0f172a; line-height: 1.35;">Modern UI/UX Design Workshop</h3>
-              <p style="margin: 0 0 14px; font-size: 14px; color: #64748b; line-height: 1.55;">Praktik langsung merancang antarmuka aplikasi bersih dan sistem desain modern.</p>
-              <div style="font-size: 13px; color: #475569; margin-bottom: 4px;">📍 Live via Zoom Meeting</div>
-              <div style="font-size: 13px; color: #0f766e; font-weight: 700;">🎟️ Rp 50.000 / Peserta</div>
-            </div>
-          </div>
-          <div style="padding: 14px 22px; border-top: 1px solid #e2e8f0; background: #f8fafc; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
-            <span style="font-size: 12px; color: #64748b;">Login untuk detail &amp; daftar</span>
-            <a href="/login/" style="background: #0f172a; color: #ffffff; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 700;">Login Dulu</a>
-          </div>
-        </div>
-
-        <!-- Event Unggulan 3 -->
-        <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05); display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <div style="background: #0f172a; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-              <span style="background: rgba(45, 212, 191, 0.16); color: #5eead4; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;">BISNIS &amp; STARTUP</span>
-              <span style="color: #cbd5e1; font-size: 12px; font-weight: 600;">05 Jan 2027</span>
-            </div>
-            <div style="padding: 22px;">
-              <h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 800; color: #0f172a; line-height: 1.35;">Startup Founder Networking Night</h3>
-              <p style="margin: 0 0 14px; font-size: 14px; color: #64748b; line-height: 1.55;">Sesi diskusi santai dan membangun koneksi antar perintis usaha digital.</p>
-              <div style="font-size: 13px; color: #475569; margin-bottom: 4px;">📍 Creative Hub Bandung</div>
-              <div style="font-size: 13px; color: #0f766e; font-weight: 700;">🎟️ Gratis (Wajib Registrasi)</div>
-            </div>
-          </div>
-          <div style="padding: 14px 22px; border-top: 1px solid #e2e8f0; background: #f8fafc; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
-            <span style="font-size: 12px; color: #64748b;">Login untuk detail &amp; daftar</span>
-            <a href="/login/" style="background: #0f172a; color: #ffffff; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 700;">Login Dulu</a>
-          </div>
-        </div>
-      </div>
+      <input id="event-search-input" type="text" placeholder="Cari judul event atau lokasi..." style="min-width: 240px; padding: 9px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13.5px; background: #f8fafc; color: #0f172a;">
     </div>
 
-    <!-- 3. Alur Cara Kerja (3 Langkah) -->
-    <div style="margin-top: 44px; width: 100%; box-sizing: border-box;">
-      <div style="margin-bottom: 18px;">
-        <span style="font-size: 12px; font-weight: 700; color: #0d9488; letter-spacing: 0.4px;">CARA KERJA</span>
-        <h2 style="margin: 4px 0 0; font-size: 24px; font-weight: 800; color: #0f172a;">Mulai dalam 3 Langkah Mudah</h2>
-      </div>
-
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; width: 100%;">
-        <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 24px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);">
-          <div style="width: 34px; height: 34px; border-radius: 9px; background: #f0fdfa; color: #0d9488; border: 1px solid #99f6e4; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px;">1</div>
-          <h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; color: #0f172a;">Registrasi Akun &amp; Login</h3>
-          <p style="margin: 0 0 14px; font-size: 14px; color: #64748b; line-height: 1.55;">Buat akun peserta baru terlebih dahulu, lalu masuk ke akunmu untuk membuka akses daftar event lengkap.</p>
-          <div style="display: flex; gap: 14px; font-size: 13px; font-weight: 700;">
-            <a href="/registrasi-akun/" style="color: #0d9488; text-decoration: none;">Registrasi Akun &rarr;</a>
-            <a href="/login/" style="color: #0f172a; text-decoration: none;">Login &rarr;</a>
-          </div>
-        </div>
-
-        <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 24px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);">
-          <div style="width: 34px; height: 34px; border-radius: 9px; background: #f0fdfa; color: #0d9488; border: 1px solid #99f6e4; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px;">2</div>
-          <h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; color: #0f172a;">Lihat Daftar Event &amp; Daftar</h3>
-          <p style="margin: 0 0 14px; font-size: 14px; color: #64748b; line-height: 1.55;">Setelah login, jelajahi seluruh katalog event dan isi formulir pendaftaran sesuai event pilihanmu.</p>
-          <a href="/login/" style="font-size: 13px; font-weight: 700; color: #0d9488; text-decoration: none;">Login untuk Akses Event &rarr;</a>
-        </div>
-
-        <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 24px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);">
-          <div style="width: 34px; height: 34px; border-radius: 9px; background: #f0fdfa; color: #0d9488; border: 1px solid #99f6e4; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px;">3</div>
-          <h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; color: #0f172a;">Pantau Tiket di Dashboard</h3>
-          <p style="margin: 0 0 14px; font-size: 14px; color: #64748b; line-height: 1.55;">Cek riwayat pendaftaran, status pembayaran, dan E-Ticket event yang akan datang dalam satu layar.</p>
-          <a href="/login/" style="font-size: 13px; font-weight: 700; color: #0d9488; text-decoration: none;">Login ke Akunmu &rarr;</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4. Banner Ajakan Bawah (Closing CTA) -->
-    <div style="margin-top: 44px; width: 100%; box-sizing: border-box; background: #ffffff; border: 1px solid #cbd5e1; border-left: 5px solid #0d9488; border-radius: 18px; padding: 28px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.05);">
-      <div>
-        <h3 style="margin: 0 0 6px; font-size: 20px; font-weight: 800; color: #0f172a;">Ingin Lihat Daftar Event Lengkap &amp; Mendaftar?</h3>
-        <p style="margin: 0; font-size: 14px; color: #64748b;">Silakan login terlebih dahulu atau buat akun baru bila belum terdaftar di Eventopia.</p>
-      </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-        <a href="/registrasi-akun/" style="background: #0d9488; color: #ffffff; text-decoration: none; padding: 11px 20px; border-radius: 10px; font-size: 14px; font-weight: 700;">Registrasi Akun</a>
-        <a href="/login/" style="background: #0f172a; color: #ffffff; text-decoration: none; padding: 11px 20px; border-radius: 10px; font-size: 14px; font-weight: 700;">Login Dulu</a>
-      </div>
-    </div>
+    <!-- Grid 8 Event -->
+    <div id="eventopia-events-grid" class="eventopia-catalog-grid" style="margin-top: 24px;"></div>
   </div>
 
   <!-- Footer -->
   <div style="margin-top: 56px; width: 100%; box-sizing: border-box; background: #0f172a; color: #94a3b8; padding: 26px 32px; border-top: 3px solid #0d9488;">
     <div style="max-width: 1280px; width: 100%; box-sizing: border-box; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; font-size: 13px;">
       <div style="color: #ffffff; font-weight: 800; font-size: 16px;">
-        Eventopia<span style="color: #2dd4bf;">.</span> <span style="font-weight: 400; color: #94a3b8; font-size: 13px; margin-left: 8px;">&copy; 2026 Platform Manajemen Event</span>
+        Eventopia<span style="color: #2dd4bf;">.</span> <span style="font-weight: 400; color: #94a3b8; font-size: 13px; margin-left: 8px;">© 2026 Platform Manajemen Event</span>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 16px;">
-        <a href="/" style="color: #cbd5e1; text-decoration: none;">Beranda</a>
-        <a href="/registrasi-akun/" style="color: #cbd5e1; text-decoration: none;">Registrasi Akun</a>
-        <a href="/login/" style="color: #cbd5e1; text-decoration: none;">Login</a>
+        <a href="/dashboard/" style="color: #cbd5e1; text-decoration: none;">Dashboard</a>
+        <a href="/daftar-event/" style="color: #cbd5e1; text-decoration: none;">Daftar Event</a>
+        <a href="/registrasi-event/" style="color: #cbd5e1; text-decoration: none;">Registrasi Event</a>
       </div>
     </div>
   </div>
 </div>
+
+<!-- Modal Detail Event -->
+<div id="eventopia-detail-modal" class="eventopia-modal-backdrop" role="dialog" aria-modal="true">
+  <div style="max-width: 480px; width: 100%; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 20px; overflow: hidden; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);">
+    <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding: 22px 24px; color: #ffffff; border-bottom: 3px solid #0d9488; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+      <div>
+        <span id="detail-modal-cat" style="display: inline-block; background: rgba(45, 212, 191, 0.16); color: #5eead4; border: 1px solid rgba(94, 234, 212, 0.35); font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;">KATEGORI</span>
+        <h3 id="detail-modal-title" style="margin: 0; font-size: 20px; font-weight: 800; color: #ffffff; line-height: 1.3;">Judul Event</h3>
+      </div>
+      <button id="detail-modal-close" type="button" style="background: rgba(255,255,255,0.12); color: #ffffff; border: none; width: 32px; height: 32px; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer;">×</button>
+    </div>
+
+    <div style="padding: 24px;">
+      <p id="detail-modal-desc" style="margin: 0 0 16px; font-size: 13.5px; color: #334155; line-height: 1.65;"></p>
+      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; font-size: 13px; color: #334155; line-height: 1.8;">
+        <div><strong style="color: #0f172a;">Jadwal:</strong> <span id="detail-modal-date"></span></div>
+        <div><strong style="color: #0f172a;">Lokasi:</strong> <span id="detail-modal-loc"></span></div>
+        <div><strong style="color: #0f172a;">Biaya:</strong> <span id="detail-modal-price" style="color: #0f766e; font-weight: 700;"></span></div>
+      </div>
+
+      <div style="margin-top: 18px; display: flex; gap: 10px;">
+        <a id="detail-modal-register" href="/registrasi-event/" style="flex: 1; text-align: center; background: #0d9488; color: #ffffff; text-decoration: none; padding: 11px 16px; border-radius: 10px; font-size: 14px; font-weight: 700;">
+          Regis Event Ini →
+        </a>
+        <button id="detail-modal-ok" type="button" style="background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; padding: 11px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 700; cursor: pointer;">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function eventopiaGoBack(fallbackUrl) {
+    if (window.history.length > 1 && document.referrer && document.referrer.indexOf(window.location.origin) === 0) {
+      window.history.back();
+    } else {
+      window.location.href = fallbackUrl || '/dashboard/';
+    }
+  }
+
+  (function () {
+    var topLogoutBtn = document.getElementById('top-logout-btn');
+    if (topLogoutBtn) {
+      topLogoutBtn.addEventListener('click', function () {
+        try {
+          localStorage.removeItem('eventopia_current_user');
+        } catch (err) {
+          // Abaikan jika storage diblokir
+        }
+        window.location.href = '/';
+      });
+    }
+
+    var eventsData = [
+      {
+        title: 'Indonesia Tech Summit 2026',
+        category: 'Seminar',
+        date: '24 Des 2026',
+        location: 'Jakarta Convention Center & Online',
+        price: 'Gratis',
+        desc: 'Konferensi teknologi tahunan yang membahas arsitektur produk digital, AI terapan, dan tren industri modern.'
+      },
+      {
+        title: 'Modern UI/UX Design Workshop',
+        category: 'Workshop',
+        date: '28 Des 2026',
+        location: 'Live via Zoom Meeting',
+        price: 'Rp 50.000',
+        desc: 'Sesi praktik langsung merancang sistem desain responsif, hierarki visual, dan alur interaksi aplikasi web.'
+      },
+      {
+        title: 'Startup Founder Networking Night',
+        category: 'Networking',
+        date: '05 Jan 2027',
+        location: 'Creative Hub Bandung',
+        price: 'Gratis',
+        desc: 'Pertemuan santai antar founder, product builder, dan praktisi digital untuk bertukar pengalaman serta kolaborasi.'
+      },
+      {
+        title: 'Content & Growth Strategy Class',
+        category: 'Seminar',
+        date: '12 Jan 2027',
+        location: 'Auditorium Gedung Kreatif',
+        price: 'Rp 35.000',
+        desc: 'Kupas tuntas strategi distribusi konten organik, retensi audiens, dan optimasi akuisisi pengguna baru.'
+      },
+      {
+        title: 'Cloud & Deployment Bootcamp',
+        category: 'Workshop',
+        date: '18 Jan 2027',
+        location: 'Online Workshop (Google Meet)',
+        price: 'Rp 40.000',
+        desc: 'Pelatihan praktis konfigurasi server, migrasi aplikasi web, serta pemantauan performa lingkungan produksi.'
+      },
+      {
+        title: 'UX Research & Usability Clinic',
+        category: 'Workshop',
+        date: '23 Jan 2027',
+        location: 'Co-Working Space Jakarta Selatan',
+        price: 'Gratis',
+        desc: 'Bedah alur pengguna dan pengujian usability secara langsung untuk menemukan hambatan pengalaman antarmuka.'
+      },
+      {
+        title: 'Pitch Deck & Monetization Forum',
+        category: 'Networking',
+        date: '29 Jan 2027',
+        location: 'Digital Innovation Hub Surabaya',
+        price: 'Rp 45.000',
+        desc: 'Diskusi model monetisasi produk digital, penyusunan proposal bisnis, dan sesi tanya jawab bersama mentor.'
+      },
+      {
+        title: 'SEO & Conversion Analytics Class',
+        category: 'Seminar',
+        date: '04 Feb 2027',
+        location: 'Live via Zoom Meeting',
+        price: 'Gratis',
+        desc: 'Strategi optimasi pencarian organik dan pembacaan metrik konversi halaman untuk meningkatkan pendaftaran.'
+      }
+    ];
+
+    var gridEl = document.getElementById('eventopia-events-grid');
+    var searchInput = document.getElementById('event-search-input');
+    var pills = document.querySelectorAll('.cat-pill');
+    var selectedCategory = 'Semua';
+
+    var modal = document.getElementById('eventopia-detail-modal');
+    function openDetailModal(item) {
+      document.getElementById('detail-modal-cat').textContent = item.category;
+      document.getElementById('detail-modal-title').textContent = item.title;
+      document.getElementById('detail-modal-desc').textContent = item.desc;
+      document.getElementById('detail-modal-date').textContent = item.date;
+      document.getElementById('detail-modal-loc').textContent = item.location;
+      document.getElementById('detail-modal-price').textContent = item.price;
+      document.getElementById('detail-modal-register').href = '/registrasi-event/?event=' + encodeURIComponent(item.title);
+      modal.classList.add('open');
+    }
+
+    document.getElementById('detail-modal-close').addEventListener('click', function () {
+      modal.classList.remove('open');
+    });
+    document.getElementById('detail-modal-ok').addEventListener('click', function () {
+      modal.classList.remove('open');
+    });
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    function renderEvents() {
+      var q = (searchInput.value || '').trim().toLowerCase();
+      var filtered = eventsData.filter(function (item) {
+        var matchCat = selectedCategory === 'Semua' || item.category === selectedCategory;
+        var matchSearch = !q ||
+          item.title.toLowerCase().indexOf(q) !== -1 ||
+          item.location.toLowerCase().indexOf(q) !== -1 ||
+          item.category.toLowerCase().indexOf(q) !== -1;
+        return matchCat && matchSearch;
+      });
+
+      gridEl.innerHTML = '';
+      if (filtered.length === 0) {
+        gridEl.style.gridTemplateColumns = '1fr';
+        gridEl.innerHTML = '<div style="background:#ffffff;border:1px dashed #cbd5e1;border-radius:16px;padding:36px;text-align:center;color:#64748b;font-size:14px;">Tidak ada event yang cocok dengan filter atau kata kunci tersebut.</div>';
+        return;
+      }
+
+      if (window.innerWidth > 1120) {
+        gridEl.style.gridTemplateColumns = 'repeat(4, minmax(0, 1fr))';
+      } else if (window.innerWidth > 640) {
+        gridEl.style.gridTemplateColumns = 'repeat(2, minmax(0, 1fr))';
+      } else {
+        gridEl.style.gridTemplateColumns = '1fr';
+      }
+
+      filtered.forEach(function (item) {
+        var card = document.createElement('div');
+        card.style.cssText = 'background:#ffffff;border:1px solid #cbd5e1;border-top:4px solid #0d9488;border-radius:16px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;box-shadow:0 8px 22px rgba(15,23,42,0.05);';
+
+        var priceBadgeStyle = item.price === 'Gratis'
+          ? 'background:#f0fdfa;color:#0f766e;border:1px solid #99f6e4;'
+          : 'background:#fffbeb;color:#b45309;border:1px solid #fde68a;';
+
+        card.innerHTML =
+          '<div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">' +
+              '<span style="font-size:11px;font-weight:700;color:#0f172a;background:#f1f5f9;padding:3px 9px;border-radius:999px;">' + item.category + '</span>' +
+              '<span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;' + priceBadgeStyle + '">' + item.price + '</span>' +
+            '</div>' +
+            '<h2 style="margin:0 0 8px;font-size:17px;font-weight:800;color:#0f172a;line-height:1.35;">' + item.title + '</h2>' +
+            '<div style="font-size:12.5px;color:#475569;line-height:1.65;">' +
+              '<div>📅 ' + item.date + '</div>' +
+              '<div>📍 ' + item.location + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;padding-top:10px;border-top:1px solid #f1f5f9;">' +
+            '<button type="button" class="btn-event-detail" style="flex:1;background:#f8fafc;color:#0f172a;border:1px solid #cbd5e1;padding:8px 10px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;">Detail</button>' +
+            '<a href="/registrasi-event/?event=' + encodeURIComponent(item.title) + '" style="flex:1.2;text-align:center;background:#0d9488;color:#ffffff;text-decoration:none;padding:8px 10px;border-radius:9px;font-size:12.5px;font-weight:700;">Regis Event</a>' +
+          '</div>';
+
+        card.querySelector('.btn-event-detail').addEventListener('click', function () {
+          openDetailModal(item);
+        });
+
+        gridEl.appendChild(card);
+      });
+    }
+
+    pills.forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        selectedCategory = pill.getAttribute('data-cat');
+        pills.forEach(function (p) {
+          p.classList.remove('active');
+          p.style.background = '#f8fafc';
+          p.style.color = '#334155';
+          p.style.borderColor = '#cbd5e1';
+        });
+        pill.classList.add('active');
+        pill.style.background = '#0f172a';
+        pill.style.color = '#ffffff';
+        pill.style.borderColor = '#0f172a';
+        renderEvents();
+      });
+    });
+
+    searchInput.addEventListener('input', renderEvents);
+    renderEvents();
+  })();
+</script>
