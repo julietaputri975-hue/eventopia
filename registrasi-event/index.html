@@ -1,0 +1,344 @@
+<style>
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden !important;
+  }
+  .elementor-page .elementor-section.elementor-section-boxed > .elementor-container,
+  .elementor-widget-html,
+  .elementor-widget-html .elementor-widget-container,
+  .e-con,
+  .e-con-inner,
+  .site-container,
+  .content-area,
+  .entry-content {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .eventopia-full-wrap {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: calc(50% - 50vw) !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+  }
+  .eventopia-reg-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+    gap: 24px;
+    width: 100%;
+  }
+  @media (max-width: 860px) {
+    .eventopia-reg-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<div class="eventopia-full-wrap" style="font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #0f172a; min-height: 100vh; padding-bottom: 56px; background-color: #eef2f6; background-image: radial-gradient(#cbd5e1 1.1px, transparent 1.1px), radial-gradient(circle at 12% 18%, rgba(13, 148, 136, 0.14) 0%, transparent 45%), radial-gradient(circle at 88% 82%, rgba(15, 23, 42, 0.12) 0%, transparent 48%); background-size: 24px 24px, 100% 100%, 100% 100%;">
+  <!-- Top Bar Navigasi -->
+  <div style="width: 100%; box-sizing: border-box; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid #cbd5e1; padding: 14px 32px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);">
+    <div style="max-width: 1280px; width: 100%; box-sizing: border-box; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+      <a href="/dashboard/" style="display: inline-flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; color: #0f172a; text-decoration: none; letter-spacing: -0.4px;">
+        <span style="width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16); border: 1px solid rgba(13, 148, 136, 0.4);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="5" width="18" height="16" rx="4" stroke="#5eead4" stroke-width="2"/>
+            <path d="M8 3V7M16 3V7M3 10H21" stroke="#5eead4" stroke-width="2" stroke-linecap="round"/>
+            <path d="M9.5 15L11.2 16.7L14.8 13.1" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>Eventopia<span style="color: #0d9488;">.</span></span>
+      </a>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-size: 14px;">
+        <a href="/dashboard/" style="color: #475569; text-decoration: none; font-weight: 600;">Dashboard</a>
+        <a href="/daftar-event/" style="color: #475569; text-decoration: none; font-weight: 600;">Daftar Event</a>
+        <a href="/registrasi-event/" style="color: #0d9488; text-decoration: none; font-weight: 700;">Registrasi Event</a>
+        <button id="top-logout-btn" type="button" style="background: #0f172a; color: #ffffff; border: none; padding: 8px 16px; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer;">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kontainer Utama -->
+  <div style="max-width: 1280px; width: 100%; box-sizing: border-box; margin: 36px auto 0; padding: 0 32px;">
+    <div style="margin-bottom: 16px;">
+      <button type="button" onclick="eventopiaGoBack('/daftar-event/')" style="display: inline-flex; align-items: center; gap: 7px; background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);">
+        <span style="color: #0d9488; font-size: 14px;">←</span>
+        <span>Kembali</span>
+      </button>
+    </div>
+
+    <div class="eventopia-reg-grid">
+      <!-- Kolom Kiri: Form Registrasi Event -->
+      <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 20px; overflow: hidden; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);">
+        <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding: 26px 28px; color: #ffffff; border-bottom: 3px solid #0d9488;">
+          <span style="display: inline-block; background: rgba(45, 212, 191, 0.16); color: #5eead4; border: 1px solid rgba(94, 234, 212, 0.35); font-size: 11px; font-weight: 700; letter-spacing: 0.4px; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;">
+            FORMULIR PENDAFTARAN & VIRTUAL ACCOUNT
+          </span>
+          <h1 style="margin: 0 0 6px; font-size: 26px; font-weight: 800; color: #ffffff; line-height: 1.2;">
+            Registrasi Event
+          </h1>
+          <p style="margin: 0; font-size: 14px; color: #cbd5e1; line-height: 1.55;">
+            Isi data peserta. Event gratis langsung berstatus Lunas; event berbayar diverifikasi melalui bukti bayar di Dashboard.
+          </p>
+        </div>
+
+        <form id="eventopia-event-reg-form" style="padding: 28px;">
+          <div id="event-reg-alert" style="display: none; margin-bottom: 18px; padding: 12px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;"></div>
+
+          <div style="margin-bottom: 16px;">
+            <label style="display: block; font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">Pilih Event</label>
+            <select id="reg-event-select" required style="width: 100%; box-sizing: border-box; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #f8fafc; color: #0f172a; font-weight: 600;">
+              <option value="Indonesia Tech Summit 2026" data-date="24 Des 2026" data-loc="Jakarta Convention Center & Online" data-price="Gratis" data-paid="0">Indonesia Tech Summit 2026 — Gratis</option>
+              <option value="Modern UI/UX Design Workshop" data-date="28 Des 2026" data-loc="Live via Zoom Meeting" data-price="Rp 50.000" data-paid="1">Modern UI/UX Design Workshop — Rp 50.000</option>
+              <option value="Startup Founder Networking Night" data-date="05 Jan 2027" data-loc="Creative Hub Bandung" data-price="Gratis" data-paid="0">Startup Founder Networking Night — Gratis</option>
+              <option value="Content & Growth Strategy Class" data-date="12 Jan 2027" data-loc="Auditorium Gedung Kreatif" data-price="Rp 35.000" data-paid="1">Content & Growth Strategy Class — Rp 35.000</option>
+              <option value="Cloud & Deployment Bootcamp" data-date="18 Jan 2027" data-loc="Online Workshop (Google Meet)" data-price="Rp 40.000" data-paid="1">Cloud & Deployment Bootcamp — Rp 40.000</option>
+              <option value="UX Research & Usability Clinic" data-date="23 Jan 2027" data-loc="Co-Working Space Jakarta Selatan" data-price="Gratis" data-paid="0">UX Research & Usability Clinic — Gratis</option>
+              <option value="Pitch Deck & Monetization Forum" data-date="29 Jan 2027" data-loc="Digital Innovation Hub Surabaya" data-price="Rp 45.000" data-paid="1">Pitch Deck & Monetization Forum — Rp 45.000</option>
+              <option value="SEO & Conversion Analytics Class" data-date="04 Feb 2027" data-loc="Live via Zoom Meeting" data-price="Gratis" data-paid="0">SEO & Conversion Analytics Class — Gratis</option>
+            </select>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 16px;">
+            <div>
+              <label style="display: block; font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">Nama Lengkap Peserta</label>
+              <input id="peserta-nama" type="text" placeholder="Nama sesuai identitas" required style="width: 100%; box-sizing: border-box; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #f8fafc; color: #0f172a;">
+            </div>
+            <div>
+              <label style="display: block; font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">Email Aktif</label>
+              <input id="peserta-email" type="email" placeholder="peserta@email.com" required style="width: 100%; box-sizing: border-box; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #f8fafc; color: #0f172a;">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 16px;">
+            <div>
+              <label style="display: block; font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">Nomor WhatsApp</label>
+              <input id="peserta-wa" type="tel" placeholder="08xxxxxxxxxx" required style="width: 100%; box-sizing: border-box; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #f8fafc; color: #0f172a;">
+            </div>
+            <div>
+              <label style="display: block; font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">Instansi / Kampus / Perusahaan</label>
+              <input id="peserta-instansi" type="text" placeholder="Contoh: Universitas / Startup" required style="width: 100%; box-sizing: border-box; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #f8fafc; color: #0f172a;">
+            </div>
+          </div>
+
+          <!-- Bagian Virtual Account Bank -->
+          <div id="payment-section" style="display: none; margin-bottom: 18px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 14px; padding: 16px 18px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <span style="font-size: 13px; font-weight: 800; color: #92400e;">Tagihan Virtual Account Bank</span>
+              <span id="payment-badge-amount" style="background: #0f172a; color: #5eead4; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px;">Rp 50.000</span>
+            </div>
+
+            <label style="display: block; font-size: 12.5px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">Pilih Bank Virtual Account</label>
+            <select id="payment-method-select" style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #fcd34d; border-radius: 10px; font-size: 13.5px; background: #ffffff; color: #0f172a; font-weight: 600; margin-bottom: 10px;">
+              <option value="BCA Virtual Account" data-va="3901202688412">BCA Virtual Account</option>
+              <option value="Mandiri Virtual Account" data-va="8950820267719">Mandiri Virtual Account</option>
+              <option value="BNI Virtual Account" data-va="8808202655104">BNI Virtual Account</option>
+              <option value="BRI Virtual Account" data-va="2621520263390">BRI Virtual Account</option>
+            </select>
+
+            <div style="background: #ffffff; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 12px 14px; font-size: 12.5px; color: #334155; line-height: 1.65;">
+              Bank: <strong id="payment-bank-name" style="color: #0f172a;">BCA Virtual Account</strong><br>
+              No. VA: <strong id="payment-va-code" style="color: #0f172a; letter-spacing: 0.4px;">3901202688412</strong><br>
+              Nominal: <strong id="payment-total-text" style="color: #b45309;">Rp 50.000</strong><br>
+              <span style="color: #64748b;">Tiket akan berstatus <strong>Menunggu Pembayaran</strong> sampai kamu mengunggah bukti bayar di Dashboard.</span>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 22px;">
+            <label style="display: block; font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">Catatan Tambahan (Opsional)</label>
+            <textarea id="peserta-catatan" rows="2" placeholder="Kebutuhan khusus atau catatan panitia..." style="width: 100%; box-sizing: border-box; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #f8fafc; color: #0f172a; resize: vertical;"></textarea>
+          </div>
+
+          <button id="reg-submit-btn" type="submit" style="width: 100%; background: #0d9488; color: #ffffff; border: none; padding: 13px 20px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 18px rgba(13, 148, 136, 0.25);">
+            Kirim Pendaftaran Event
+          </button>
+        </form>
+      </div>
+
+      <!-- Kolom Kanan: Ringkasan Event Terpilih -->
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div style="background: #ffffff; border: 1px solid #cbd5e1; border-left: 5px solid #0d9488; border-radius: 20px; padding: 24px; box-shadow: 0 14px 32px rgba(15, 23, 42, 0.06);">
+          <span style="font-size: 11px; font-weight: 700; color: #0d9488; letter-spacing: 0.4px;">RINGKASAN EVENT TERPILIH</span>
+          <h2 id="summary-event-title" style="margin: 6px 0 14px; font-size: 20px; font-weight: 800; color: #0f172a; line-height: 1.35;">Indonesia Tech Summit 2026</h2>
+
+          <div style="font-size: 13.5px; color: #475569; line-height: 1.8; border-top: 1px solid #e2e8f0; padding-top: 14px;">
+            <div><strong style="color: #0f172a;">Tanggal:</strong> <span id="summary-event-date">24 Des 2026</span></div>
+            <div><strong style="color: #0f172a;">Lokasi:</strong> <span id="summary-event-loc">Jakarta Convention Center & Online</span></div>
+            <div><strong style="color: #0f172a;">Biaya Tiket:</strong> <span id="summary-event-price" style="color: #0f766e; font-weight: 700;">Gratis</span></div>
+          </div>
+
+          <div style="margin-top: 18px; padding-top: 14px; border-top: 1px dashed #cbd5e1; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+            <a href="/daftar-event/" style="font-size: 13px; font-weight: 700; color: #0d9488; text-decoration: none;">← Ganti Event</a>
+            <a href="/dashboard/" style="font-size: 13px; font-weight: 700; color: #0f172a; text-decoration: none;">Cek Status di Dashboard →</a>
+          </div>
+        </div>
+
+        <div style="background: #0f172a; color: #cbd5e1; border-radius: 20px; padding: 22px 24px; box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);">
+          <div style="font-size: 13px; font-weight: 800; color: #5eead4; margin-bottom: 6px;">Alur Verifikasi Pembayaran</div>
+          <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #cbd5e1;">
+            Event gratis langsung tercatat <strong style="color: #5eead4;">Lunas</strong> di Dashboard. Event berbayar berstatus <strong style="color: #fde68a;">Menunggu Pembayaran</strong> sampai kamu mengunggah bukti transfer & kode referensi.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div style="margin-top: 56px; width: 100%; box-sizing: border-box; background: #0f172a; color: #94a3b8; padding: 26px 32px; border-top: 3px solid #0d9488;">
+    <div style="max-width: 1280px; width: 100%; box-sizing: border-box; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; font-size: 13px;">
+      <div style="color: #ffffff; font-weight: 800; font-size: 16px;">
+        Eventopia<span style="color: #2dd4bf;">.</span> <span style="font-weight: 400; color: #94a3b8; font-size: 13px; margin-left: 8px;">© 2026 Platform Manajemen Event</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px;">
+        <a href="/dashboard/" style="color: #cbd5e1; text-decoration: none;">Dashboard</a>
+        <a href="/daftar-event/" style="color: #cbd5e1; text-decoration: none;">Daftar Event</a>
+        <a href="/registrasi-event/" style="color: #cbd5e1; text-decoration: none;">Registrasi Event</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function eventopiaGoBack(fallbackUrl) {
+    if (window.history.length > 1 && document.referrer && document.referrer.indexOf(window.location.origin) === 0) {
+      window.history.back();
+    } else {
+      window.location.href = fallbackUrl || '/daftar-event/';
+    }
+  }
+
+  (function () {
+    var topLogoutBtn = document.getElementById('top-logout-btn');
+    if (topLogoutBtn) {
+      topLogoutBtn.addEventListener('click', function () {
+        try {
+          localStorage.removeItem('eventopia_current_user');
+        } catch (err) {
+          // Abaikan jika storage diblokir
+        }
+        window.location.href = '/';
+      });
+    }
+
+    var selectEl = document.getElementById('reg-event-select');
+    var paymentSection = document.getElementById('payment-section');
+    var bankSelect = document.getElementById('payment-method-select');
+    var submitBtn = document.getElementById('reg-submit-btn');
+    var params = new URLSearchParams(window.location.search);
+    var preselectedEvent = params.get('event');
+
+    if (preselectedEvent) {
+      for (var i = 0; i < selectEl.options.length; i++) {
+        if (selectEl.options[i].value === preselectedEvent) {
+          selectEl.selectedIndex = i;
+          break;
+        }
+      }
+    }
+
+    var currentUser = JSON.parse(localStorage.getItem('eventopia_current_user') || 'null');
+    if (currentUser) {
+      if (currentUser.nama && !document.getElementById('peserta-nama').value) {
+        document.getElementById('peserta-nama').value = currentUser.nama;
+      }
+      if (currentUser.email && !document.getElementById('peserta-email').value) {
+        document.getElementById('peserta-email').value = currentUser.email;
+      }
+    }
+
+    function updateBankInfo() {
+      var bankOpt = bankSelect.options[bankSelect.selectedIndex];
+      document.getElementById('payment-bank-name').textContent = bankOpt.value;
+      document.getElementById('payment-va-code').textContent = bankOpt.getAttribute('data-va') || '3901202688412';
+    }
+
+    function updateSummary() {
+      var opt = selectEl.options[selectEl.selectedIndex];
+      var price = opt.getAttribute('data-price') || 'Gratis';
+      var isPaid = opt.getAttribute('data-paid') === '1';
+
+      document.getElementById('summary-event-title').textContent = opt.value;
+      document.getElementById('summary-event-date').textContent = opt.getAttribute('data-date') || '-';
+      document.getElementById('summary-event-loc').textContent = opt.getAttribute('data-loc') || '-';
+      document.getElementById('summary-event-price').textContent = price;
+
+      if (isPaid) {
+        paymentSection.style.display = 'block';
+        document.getElementById('payment-badge-amount').textContent = price;
+        document.getElementById('payment-total-text').textContent = price;
+        updateBankInfo();
+        submitBtn.textContent = 'Buat Tagihan VA & Lanjut ke Dashboard';
+      } else {
+        paymentSection.style.display = 'none';
+        submitBtn.textContent = 'Konfirmasi & Daftar Event';
+      }
+    }
+
+    selectEl.addEventListener('change', updateSummary);
+    bankSelect.addEventListener('change', updateBankInfo);
+    updateSummary();
+
+    document.getElementById('eventopia-event-reg-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var opt = selectEl.options[selectEl.selectedIndex];
+      var isPaid = opt.getAttribute('data-paid') === '1';
+      var price = opt.getAttribute('data-price') || 'Gratis';
+      var bankOpt = bankSelect.options[bankSelect.selectedIndex];
+      var bankName = bankOpt.value;
+      var vaCode = bankOpt.getAttribute('data-va') || '3901202688412';
+
+      var nama = document.getElementById('peserta-nama').value.trim();
+      var email = document.getElementById('peserta-email').value.trim();
+      var wa = document.getElementById('peserta-wa').value.trim();
+      var instansi = document.getElementById('peserta-instansi').value.trim();
+      var catatan = document.getElementById('peserta-catatan').value.trim();
+      var alertBox = document.getElementById('event-reg-alert');
+
+      var ticketCode = 'EVT-' + Math.floor(100000 + Math.random() * 900000);
+      var bookings = JSON.parse(localStorage.getItem('eventopia_bookings') || '[]');
+      bookings.unshift({
+        ticket: ticketCode,
+        event: opt.value,
+        date: opt.getAttribute('data-date') || '',
+        location: opt.getAttribute('data-loc') || '',
+        price: price,
+        isPaid: isPaid,
+        paymentMethod: isPaid ? bankName : 'Gratis',
+        vaNumber: isPaid ? vaCode : '-',
+        proofFile: '',
+        refCode: '',
+        senderName: '',
+        nama: nama,
+        email: email,
+        wa: wa,
+        instansi: instansi,
+        catatan: catatan,
+        status: isPaid ? 'Menunggu Pembayaran' : 'Lunas'
+      });
+      localStorage.setItem('eventopia_bookings', JSON.stringify(bookings));
+
+      alertBox.style.display = 'block';
+      if (isPaid) {
+        alertBox.style.background = '#fffbeb';
+        alertBox.style.color = '#92400e';
+        alertBox.style.border = '1px solid #fde68a';
+        alertBox.innerHTML = 'Tagihan <strong>' + bankName + ' (' + vaCode + ')</strong> dibuat dengan status <strong>Menunggu Pembayaran</strong>. Unggah bukti bayar di Dashboard untuk mengaktifkan E-Ticket...';
+      } else {
+        alertBox.style.background = '#f0fdfa';
+        alertBox.style.color = '#0f766e';
+        alertBox.style.border = '1px solid #99f6e4';
+        alertBox.innerHTML = 'Pendaftaran event gratis berhasil! Status tiket: <strong>Lunas</strong> (<strong>' + ticketCode + '</strong>). Mengalihkan ke Dashboard...';
+      }
+
+      setTimeout(function () {
+        window.location.href = '/dashboard/';
+      }, 1300);
+    });
+  })();
+</script>
